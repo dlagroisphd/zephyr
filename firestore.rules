@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /accidents/{id} {
+   function allowed() { return request.auth != null && request.auth.uid in ['UID_1','UID_2']; }
+   allow read, delete: if allowed();
+   allow create, update: if allowed() && request.resource.data.type in ['vomi','pipi','caca'] && request.resource.data.when is number && request.resource.data.note is string;
+  }
+ }
+}
